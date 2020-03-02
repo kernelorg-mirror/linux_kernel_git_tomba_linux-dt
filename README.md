@@ -8,3 +8,6 @@ The makefile does two things:
 - Compiles DT overlays in this repository
 
 Output path can be given the same way as when building the kernel, with O=dir
+
+ARCH variable can be used to build a single arch instead of all, e.g. ARCH=arm64
+

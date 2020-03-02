@@ -1,6 +1,16 @@
 .PHONY: all clean
 
 O ?= .
+ARCH ?=
+
+ifeq ($(strip $(ARCH)),)
+ARCH_ARM = y
+ARCH_ARM64 = y
+else ifeq (${ARCH}, arm)
+ARCH_ARM = y
+else ifeq (${ARCH}, arm64)
+ARCH_ARM64 = y
+endif
 
 LINUX ?= ${PWD}/../linux
 DTC ?= ${LINUX}/scripts/dtc/dtc
@@ -8,7 +18,11 @@ DTC_WARN_FLAGS := -Wno-unit_address_vs_reg -Wno-unit_address_format -Wno-avoid_u
 DTC_FLAGS := -O dtb -@ -b 0 -i${LINUX}/include ${DTC_WARN_FLAGS}
 CPP_FLAGS := -E -nostdinc -I${LINUX}/scripts/dtc/include-prefixes -undef -D__DTS__ -x assembler-with-cpp
 
-dtbo_src := $(shell find arch -name *.dtso)
+dtbo_src-y =
+dtbo_src-$(ARCH_ARM) += $(shell find arch/arm -name *.dtso)
+dtbo_src-$(ARCH_ARM64) += $(shell find arch/arm64 -name *.dtso)
+dtbo_src = ${dtbo_src-y}
+
 dtbo_dst := $(dtbo_src:.dtso=.dtbo)
 dtbo_tmp := $(dtbo_src:.dtso=.dtso.pre)
 
@@ -31,12 +45,19 @@ dtb_src_arm = \
 	dra71-evm.dts \
 	dra76-evm.dts
 
+dtb_src_arm := $(dtb_src_arm:%=$(LINUX)/arch/arm/boot/dts/%)
+
 dtb_src_arm64 = \
 	ti/k3-am654-base-board.dts \
 	ti/k3-j721e-common-proc-board.dts
 
-dtb_src = $(dtb_src_arm:%=$(LINUX)/arch/arm/boot/dts/%)
-dtb_src += $(dtb_src_arm64:%=$(LINUX)/arch/arm64/boot/dts/%)
+dtb_src_arm64 := $(dtb_src_arm64:%=$(LINUX)/arch/arm64/boot/dts/%)
+
+dtb_src-y =
+dtb_src-$(ARCH_ARM) += $(dtb_src_arm)
+dtb_src-$(ARCH_ARM64) += $(dtb_src_arm64)
+
+dtb_src = $(dtb_src-y)
 dtb_dst = $(dtb_src:$(LINUX)/%.dts=%.dtb)
 dtb_tmp = $(dtb_src:$(LINUX)/%.dts=%.dts.pre)
 
