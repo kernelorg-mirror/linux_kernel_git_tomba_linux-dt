@@ -285,8 +285,16 @@ build_defconfig() {
 		"$CONFIGS" "$EXTRA_CONFIG_FILE" > /dev/null
 
 	if [ "$?" = "0" ];then
-		echo "Creating defconfig file ""$DEFCONFIG_KERNEL_PATH/""$CHOSEN_BUILD_TYPE"_defconfig
-		mv .config "$DEFCONFIG_KERNEL_PATH"/"$CHOSEN_BUILD_TYPE"_defconfig
+		if [ -z ${DEFCONFIG_OUT} ]; then
+			echo "Creating defconfig file ""$DEFCONFIG_KERNEL_PATH/""$CHOSEN_BUILD_TYPE"_defconfig
+			mv .config "$DEFCONFIG_KERNEL_PATH"/"$CHOSEN_BUILD_TYPE"_defconfig
+		else
+			if [ ! -d ${DEFCONFIG_OUT} ]; then
+				mkdir -p ${DEFCONFIG_OUT}
+			fi
+			echo "Creating defconfig file ""$DEFCONFIG_OUT/""$CHOSEN_BUILD_TYPE"_defconfig
+			mv .config ${DEFCONFIG_OUT}/${CHOSEN_BUILD_TYPE}_defconfig
+		fi
 	else
 		echo "Defconfig creation failed"
 		return 1
@@ -398,6 +406,7 @@ Optional:
 	-t - Indicates the type of defconfig to build.  This will force the
 	     defconfig to build without user interaction.
 	-l - List all buildable defconfig options
+	-o - Outputs the built defconfigs to a different directory.
 
 Command line example to generate the TI SDK AM335x processor defconfig automatically
 without user interaction:
@@ -415,7 +424,7 @@ EOF
 #########################################
 # Script Start
 #########################################
-while getopts "?k:t:l" OPTION
+while getopts "?k:t:o:l" OPTION
 do
 	case $OPTION in
 		k)
@@ -424,6 +433,8 @@ do
 			CHOSEN_BUILD_TYPE=$OPTARG;;
 		l)
 			LIST_TARGETS="y";;
+		o)
+			DEFCONFIG_OUT=$OPTARG;;
 		?)
 			usage
 			exit;;
