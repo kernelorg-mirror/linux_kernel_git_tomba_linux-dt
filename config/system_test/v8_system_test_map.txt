@@ -1,0 +1,2 @@
+classification: v8_System_Test_Defconfigs type: am6_eth_module defconfig: defconfig config_file: None extra_configs: arm64_prune.cfg v8_baseport.cfg v8_ipc.cfg connectivity.cfg audio_display.cfg multimedia.cfg k3_soc.cfg systemd.cfg system_test/ethernet_module/ethernet_mod.cfg
+classification: v8_System_Test_Defconfigs type: am6_mmc_module defconfig: defconfig config_file: None extra_configs: arm64_prune.cfg v8_baseport.cfg v8_ipc.cfg connectivity.cfg audio_display.cfg multimedia.cfg k3_soc.cfg systemd.cfg system_test/mmc/module/v8_mmc_module.cfg
