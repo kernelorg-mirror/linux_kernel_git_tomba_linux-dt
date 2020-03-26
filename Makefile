@@ -97,7 +97,14 @@ clean:
 	@rm -f $(dtbo_tmp) $(dtbo_dst)
 
 # base-dtb,ovl1,ovl2...
-dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo
+dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo \
+	dra71-evm.dtb,ti/dra71-evm-lcd-auo-g101evn01.0.dtbo \
+	dra72-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2045.dtbo \
+	dra72-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo \
+	dra72-evm-revc.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2045.dtbo \
+	dra72-evm-revc.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo \
+	dra7-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra74-evm-touchscreen.dtbo,ti/lcd-osd101t2045.dtbo \
+	dra7-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra74-evm-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo
 
 dtb-tests-arm += \
 	am57xx-beagle-x15.dtb,ti/am57xx-evm-common.dtbo,ti/am57xx-evm.dtbo \
