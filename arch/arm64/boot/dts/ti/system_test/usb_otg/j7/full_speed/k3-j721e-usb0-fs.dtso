@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0
+/**
+ * USB 0 limited to full-speed on j721e-evm
+ *
+ * Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com/
+ */
+
+/dts-v1/;
+/plugin/;
+
+&usb0 {
+	maximum-speed = "full-speed";
+};
