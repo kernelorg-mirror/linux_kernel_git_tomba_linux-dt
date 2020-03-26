@@ -99,6 +99,10 @@ clean:
 # base-dtb,ovl1,ovl2...
 dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo
 
+dtb-tests-arm += \
+	am57xx-beagle-x15.dtb,ti/am57xx-evm-common.dtbo,ti/am57xx-evm.dtbo \
+	am57xx-beagle-x15-revc.dtb,ti/am57xx-evm-common.dtbo,ti/am57xx-evm-reva3.dtbo \
+
 dtb-tests-arm64 :=
 
 comma := ,
