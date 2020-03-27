@@ -93,7 +93,8 @@ $(dtb_dst): $(O)/%.dtb : $(O)/%.dts.pre
 dtbs: $(dtb_dst)
 
 clean:
-	find -name "*.dtb" -or -name "*.dtbo" -or -name "*.pre" | xargs rm -f
+	@rm -f $(dtb_tmp) $(dtb_dst)
+	@rm -f $(dtbo_tmp) $(dtbo_dst)
 
 # base-dtb,ovl1,ovl2...
 dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo
