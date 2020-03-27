@@ -111,7 +111,7 @@ function clean_the_kernel() {
 }
 
 function build_the_overlays() {
-	cross_make LINUX=${KERNEL_PATH} LINUX_BUILD=${KERNEL_OUT} ARCH=${ARCH} O=${KERNEL_OUT} -C ${SYS_TEST_WORKING_DIR}
+	cross_make LINUX=${KERNEL_PATH} DTC=${KERNEL_OUT} LINUX_BUILD=${KERNEL_OUT} ARCH=${ARCH} O=${KERNEL_OUT} -C ${SYS_TEST_WORKING_DIR}
 }
 
 function copy_needed_files() {
