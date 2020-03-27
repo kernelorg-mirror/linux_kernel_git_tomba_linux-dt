@@ -1,5 +1,5 @@
-arch: arm testsuite: am3_mmc_module output: am3_mmc defconfig: am3_eth_module overlay_dir: none
-arch: arm testsuite: am4_mmc_module output: am4_mmc defconfig: am4_eth_module overlay_dir: none
+arch: arm testsuite: am3_mmc output: am3_mmc defconfig: am3_eth_module overlay_dir: none
+arch: arm testsuite: am4_mmc output: am4_mmc defconfig: am4_eth_module overlay_dir: none
 arch: arm testsuite: am3_usbhost output: am3_usbhost defconfig: am3_pio_musb overlay_dir: none
 arch: arm64 testsuite: j7_usb_otg_full_speed output: j7_usb_otg_full_speed defconfig: ti_sdk_arm64_release dt_overlay: usb_otg/j7/full_speed
 arch: arm64 testsuite: j7_usb_otg_high_speed output: j7_usb_otg_high_speed defconfig: ti_sdk_arm64_release dt_overlay: usb_otg/j7/high_speed
