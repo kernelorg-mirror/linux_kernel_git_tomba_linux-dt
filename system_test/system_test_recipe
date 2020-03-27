@@ -9,3 +9,10 @@ arch: arm testsuite: am3_eth_module defconfig: am3_eth_module patch_dir: none dt
 arch: arm testsuite: am4_eth_module defconfig: am3_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: dra7_eth_module defconfig: dra7_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: k2_eth_module defconfig: k2_eth_module patch_dir: none dt_overlay: none
+arch: arm testsuite: k2e_nand defconfig: ti_sdk_keystone_release patch_dir: none dt_overlay: nand_dma/k2
+arch: arm testsuite: k2l_nand defconfig: ti_sdk_keystone_release patch_dir: none dt_overlay: nand_dma/k2
+arch: arm testsuite: k2hk_nand defconfig: ti_sdk_keystone_release patch_dir: none dt_overlay: nand_dma/k2
+arch: arm testsuite: am3_nand defconfig: ti_sdk_am3x_release patch_dir: none overlay_dir: nand_nodma
+arch: arm testsuite: am4_nand defconfig: ti_sdk_am4x_release patch_dir: none overlay_dir: nand_nodma
+arch: arm testsuite: dra7_nand defconfig: ti_sdk_dra7x_release patch_dir: none dt_overlay: nand_nodma
+arch: arm testsuite: dra72_nand defconfig: ti_sdk_dra7x_release patch_dir: none dt_overlay: nand_nodma

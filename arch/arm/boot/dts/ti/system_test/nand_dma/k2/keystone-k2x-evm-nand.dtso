@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com/
+ */
+
+/dts-v1/;
+/plugin/;
+
+&aemif {
+	cs0 {
+		nand@0,0 {
+			ti,nand-xfer-type = "prefetch-dma";
+		};
+	};
+};
