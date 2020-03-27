@@ -4,3 +4,4 @@ arch: arm testsuite: am3_usbhost output: am3_usbhost defconfig: am3_pio_musb ove
 arch: arm64 testsuite: j7_usb_otg_full_speed output: j7_usb_otg_full_speed defconfig: ti_sdk_arm64_release dt_overlay: usb_otg/j7/full_speed
 arch: arm64 testsuite: j7_usb_otg_high_speed output: j7_usb_otg_high_speed defconfig: ti_sdk_arm64_release dt_overlay: usb_otg/j7/high_speed
 arch: arm64 testsuite: j7_pcie_ep output: j7_pcie_ep defconfig: ti_sdk_arm64_release dt_overlay: pcie/pcie_ep/dma/j7
+arch: arm64 testsuite: j7_pcie_rc output: j7_pcie_rc defconfig: ti_sdk_arm64_release dt_overlay: none
