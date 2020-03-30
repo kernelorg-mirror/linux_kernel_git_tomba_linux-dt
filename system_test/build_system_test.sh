@@ -214,7 +214,6 @@ if [ -z ${DEFCONFIG_BASE} ]; then
 	exit 1
 fi
 
-DEFCONFIG=${DEFCONFIG_BASE}"_defconfig"
 KERNEL_OUT=${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/kernel_out"
 
 if [ ${ARCH} = "arm64" ]; then
@@ -235,15 +234,22 @@ fi
 
 check_for_compiler
 
-build_defconfig
-
-copy_defconfig_to_kernel
+IN_TREE_DEFCONFIG=$(grep -c "defconfig" <<< ${DEFCONFIG_BASE})
+if [ ${IN_TREE_DEFCONFIG} -eq 0 ]; then
+	DEFCONFIG=${DEFCONFIG_BASE}"_defconfig"
+	build_defconfig
+	copy_defconfig_to_kernel
+else
+	DEFCONFIG=${DEFCONFIG_BASE}
+fi
 
 set_working_directory
 
 cross_make ARCH=${ARCH} O=${KERNEL_OUT} ${DEFCONFIG}
 
-remove_defconfig_from_kernel
+if [ ${IN_TREE_DEFCONFIG} -eq 0 ]; then
+	remove_defconfig_from_kernel
+fi
 
 build_the_kernel
 

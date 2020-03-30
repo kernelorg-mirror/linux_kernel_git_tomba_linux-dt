@@ -1,8 +1,12 @@
+arch: arm testsuite: multi_v7_defconfig defconfig: multi_v7_defconfig patch_dir: none overlay_dir: none
+arch: arm testsuite: keystone_defconfig defconfig: keystone_defconfig patch_dir: none overlay_dir: none
+arch: arm testsuite: omap2_plus_defconfig defconfig: omap2_plus_defconfig patch_dir: none overlay_dir: none
+arch: arm testsuite: davinci_all_defconfig defconfig: davinci_all_defconfig patch_dir: none overlay_dir: none
+arch: arm64 testsuite: v8_defconfig defconfig: defconfig patch_dir: none overlay_dir: none
 arch: arm testsuite: ti_sdk_am3x_release defconfig: ti_sdk_am3x_release patch_dir: none overlay_dir: none
 arch: arm testsuite: ti_sdk_am4x_release defconfig: ti_sdk_am4x_release patch_dir: none overlay_dir: none
 arch: arm testsuite: ti_sdk_dra7x_release defconfig: ti_sdk_dra7x_release patch_dir: none overlay_dir: none
 arch: arm testsuite: ti_sdk_omap2_release defconfig: ti_sdk_omap2_release patch_dir: none dt_overlay: none
-arch: arm testsuite: ti_sdk_k2g_release defconfig: ti_sdk_k2g_release patch_dir: none dt_overlay: none
 arch: arm testsuite: ti_sdk_k2g_release defconfig: ti_sdk_k2g_release patch_dir: none dt_overlay: none
 arch: arm testsuite: ti_sdk_keystone_release defconfig: ti_sdk_keystone_release patch_dir: none dt_overlay: none
 arch: arm testsuite: ti_sdk_omapl138_release defconfig: ti_sdk_omapl138_release patch_dir: none dt_overlay: none
