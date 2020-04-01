@@ -4,7 +4,7 @@ arch: arm testsuite: am3_usbhost defconfig: am3_pio_musb patch_dir: none overlay
 arch: arm64 testsuite: j7_usb_otg_full_speed defconfig: ti_sdk_arm64_release patch_dir: none dt_overlay: usb_otg/j7/full_speed
 arch: arm64 testsuite: j7_usb_otg_high_speed defconfig: ti_sdk_arm64_release patch_dir: none dt_overlay: usb_otg/j7/high_speed
 arch: arm64 testsuite: j7_pcie_ep defconfig: ti_sdk_arm64_release patch_dir: none dt_overlay: pcie/pcie_ep/dma/j7
-arch: arm64 testsuite: j7_pcie_rc defconfig: ti_sdk_arm64_release patch_dir: none dt_overlay: none
+arch: arm64 testsuite: j7_pcie_rc defconfig: j7_pcie_rc patch_dir: none dt_overlay: none
 arch: arm testsuite: am3_eth_module defconfig: am3_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: am4_eth_module defconfig: am3_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: dra7_eth_module defconfig: dra7_eth_module patch_dir: none dt_overlay: none
