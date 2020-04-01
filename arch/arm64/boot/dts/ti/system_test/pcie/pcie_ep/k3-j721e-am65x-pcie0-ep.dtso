@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0
+/**
+ * PCIe instance 0 as EP for j721e-evm and AM65x EVM
+ *
+ * Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com/
+ */
+
+/dts-v1/;
+/plugin/;
+
+&pcie0_rc {
+	status = "disabled";
+};
+
+&pcie0_ep {
+	status = "okay";
+};
