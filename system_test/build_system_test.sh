@@ -129,7 +129,7 @@ function copy_needed_files() {
 		fi
 
 	        cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtb ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
-		cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtbo ${WORKSPACE}/build_output/${TEST_SUITE}"/device_tree/."
+		cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtbo ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
 	        cp -v $TARBALL ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/modules/"${TESTSUITE}_64bit_modules.tar
 	else
 	        if [ -f ${KERNEL_OUT}/arch/arm/boot/zImage ]; then
@@ -151,7 +151,7 @@ function copy_overlay_files() {
 	# Need to re-copy the base DTB files as they are built now with symbols
 	if [ ${ARCH} = "arm64" ]; then
 	        cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtb ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
-		cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtbo ${WORKSPACE}/build_output/${TEST_SUITE}"/device_tree/."
+		cp -v ${KERNEL_OUT}/${ARM64_DT_PATH}/*.dtbo ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
 	else
 	        cp -v ${KERNEL_OUT}/${ARM_DT_PATH}/*.dtb ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
 	        cp -v ${KERNEL_OUT}/${ARM_DT_PATH}/*.dtbo ${BASE_OUTPUT_DIR}"/"${TESTSUITE}"/device_tree/."
