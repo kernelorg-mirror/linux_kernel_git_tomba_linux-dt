@@ -12,12 +12,12 @@ When Linus tags a new kernel version, a branch will be created for that kernel v
 
 The makefile does two things:
 
-- Compiles a specified set of dts files with symbols enabled, taken from the kernel source tree
+- Compiles a pre-defined set of dts files with symbols enabled, taken from the kernel source tree
 - Compiles DT overlays in this repository
 
 Linux directory can be given with `LINUX=dir`. If LINUX is undefined, Makefile will look for Linux directory from the current dir or `<projectdir>/../linux/`
 
-dtc compiler will be taken from `$LINUX/scripts/dtc/dtc` but can be overridden with DTC variable.
+dtc compiler will be taken from `$LINUX/scripts/dtc/dtc` but can be overridden with DTC variable. Note that if you use dtc from the kernel directory, you need to have built it first (e.g. `make dtbs` in kernel).
 
 Output path can be given the same way as when building the kernel, with `O=dir`
 
