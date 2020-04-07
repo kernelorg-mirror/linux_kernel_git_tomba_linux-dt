@@ -103,7 +103,11 @@ dtb-tests-arm += \
 	am57xx-beagle-x15.dtb,ti/am57xx-evm-common.dtbo,ti/am57xx-evm.dtbo \
 	am57xx-beagle-x15-revc.dtb,ti/am57xx-evm-common.dtbo,ti/am57xx-evm-reva3.dtbo
 
-dtb-tests-arm64 := ti/k3-am654-base-board.dtb,ti/k3-am654-gp.dtbo
+dtb-tests-arm64 := \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-gp.dtbo \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-hdmi.dtbo \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-oldi-lcd1evm.dtbo \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-tc358876.dtbo
 
 comma := ,
 
