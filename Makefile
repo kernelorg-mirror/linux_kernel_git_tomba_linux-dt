@@ -99,7 +99,7 @@ clean:
 # base-dtb,ovl1,ovl2...
 dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo
 
-dtb-tests-arm64 := ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-infotainment.dtbo
+dtb-tests-arm64 :=
 
 comma := ,
 
