@@ -23,6 +23,12 @@ Output path can be given the same way as when building the kernel, with `O=dir`
 
 ARCH variable can be used to build a single arch instead of all, e.g. `ARCH=arm64`
 
+## Testing DT Overlays
+
+The Makefile has `test` target which applies overlays to base dtb using `fdtapply` and reports if the apply succeeded. The Makefile has a list of base-dts + overlay-dtbos to define how to apply the overlays.
+
+This provides an easy way to test if overlays apply correctly. When adding new overlays, also add new test targets to the Makefile.
+
 ## Config fragments
 
 config directory contains defconfig_builder.sh. The Linux directory can be given with -k option. If Linux directory is not given, the script will look for Linux directory from the current dir or `<projectdir>/../linux/`
