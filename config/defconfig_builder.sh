@@ -413,6 +413,7 @@ been tested by TI to boot and compile.
 
 Optional:
 	-k - Location of the Linux kernel source
+	-w - Same as -k (deprecated)
 	-t - Indicates the type of defconfig to build.  This will force the
 	     defconfig to build without user interaction.
 	-l - List all buildable defconfig options
@@ -434,10 +435,10 @@ EOF
 #########################################
 # Script Start
 #########################################
-while getopts "?k:t:o:l" OPTION
+while getopts "?k:w:t:o:l" OPTION
 do
 	case $OPTION in
-		k)
+		k|w)
 			KERNEL_PATH=$OPTARG;;
 		t)
 			CHOSEN_BUILD_TYPE=$OPTARG;;
