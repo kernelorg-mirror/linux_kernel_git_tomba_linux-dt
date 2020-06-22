@@ -88,7 +88,7 @@ $(dtb_tmp): $(O)/%.dts.pre : $(LINUX)/%.dts
 
 $(dtb_dst): $(O)/%.dtb : $(O)/%.dts.pre
 	@echo "  DTC $@"
-	@$(DTC) $(DTC_FLAGS) -o $@ $<
+	@$(DTC) $(DTC_FLAGS) -i$(LINUX)/$(dir $<) -o $@ $<
 
 dtbs: $(dtb_dst)
 
