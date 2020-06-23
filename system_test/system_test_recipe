@@ -25,3 +25,4 @@ arch: arm testsuite: am4_emmc defconfig: ti_sdk_am3x_release patch_dir: none ove
 arch: arm testsuite: am3_can defconfig: ti_sdk_am3x_release patch_dir: none overlay_dir: am3_can
 arch: arm testsuite: can_built_in defconfig: am3_can_built_in patch_dir: none overlay_dir: none
 arch: arm testsuite: omapl138_mmc defconfig: omapl138_mmc_module patch_dir: none overlay_dir: none
+arch: arm testsuite: am3_ehrpwm defconfig: ti_sdk_am3x_release patch_dir: none overlay_dir: am3_ehrpwm
