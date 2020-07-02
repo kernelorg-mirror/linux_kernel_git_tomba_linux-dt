@@ -56,6 +56,8 @@ function build_defconfig() {
 }
 
 function copy_defconfig_to_kernel() {
+	# Set read permissions for the defconfig
+	chmod 644 ${BUILD_OUTPUT}/${DEFCONFIG}
 	cp -v ${BUILD_OUTPUT}/${DEFCONFIG} ${ARCH_PATH}/.
 }
 
