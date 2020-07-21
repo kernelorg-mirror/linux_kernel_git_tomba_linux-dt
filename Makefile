@@ -124,7 +124,8 @@ dtb-tests-arm64 := \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-oldi-lcd1evm.dtbo \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-tc358876.dtbo \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-pcie-usb2.dtbo \
-	ti/k3-am654-base-board.dtb,ti/k3-am654-pcie-usb3.dtbo
+	ti/k3-am654-base-board.dtb,ti/k3-am654-pcie-usb3.dtbo \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-idk.dtbo
 
 dtb-tests-arm64 += \
 	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-infotainment.dtbo
