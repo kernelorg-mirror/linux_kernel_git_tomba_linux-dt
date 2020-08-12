@@ -50,7 +50,8 @@ dtb_src_arm = \
 	dra72-evm.dts \
 	dra72-evm-revc.dts \
 	dra71-evm.dts \
-	dra76-evm.dts
+	dra76-evm.dts \
+	keystone-k2g-evm.dts
 
 dtb_src_arm := $(dtb_src_arm:%=$(LINUX)/arch/arm/boot/dts/%)
 
@@ -117,6 +118,9 @@ dtb-tests-arm += \
 	am572x-idk.dtb,ti/am57xx-idk-osd-lcd-common.dtbo,ti/am572x-idk-touchscreen.dtbo,ti/lcd-osd101t2045.dtbo \
 	am572x-idk.dtb,ti/am57xx-idk-osd-lcd-common.dtbo,ti/am572x-idk-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo \
 	am574x-idk.dtb,ti/am57xx-idk-osd-lcd-common.dtbo,ti/am572x-idk-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo
+
+dtb-tests-arm += \
+	keystone-k2g-evm.dtb,ti/keystone-k2g-evm-lcd.dtbo
 
 dtb-tests-arm64 := \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-gp.dtbo \
