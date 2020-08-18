@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com/
+ */
+
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/dts-v1/;
+/plugin/;
+
+
+/ {
+  fragment@101 {
+	target-path = "/";
+
+	__overlay__ {
+		aliases {
+			display0 = &hdmi;
+		};
+
+		hdmi: connector {
+			compatible = "hdmi-connector";
+			label = "hdmi";
+
+			type = "b";
+
+			port {
+				hdmi_connector_in: endpoint {
+					remote-endpoint = <&sii9022_out>;
+				};
+			};
+		};
+
+		sound@1 {
+			compatible = "simple-audio-card";
+			simple-audio-card,name = "HDMI";
+			simple-audio-card,format = "i2s";
+			simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
+			simple-audio-card,frame-master = <&hdmi_dailink_master>;
+			hdmi_dailink_master: simple-audio-card,cpu {
+				sound-dai = <&mcasp1>;
+				system-clock-frequency = <24000000>;
+				system-clock-direction-out;
+			};
+
+			simple-audio-card,codec {
+				sound-dai = <&sii9022>;
+			};
+		};
+
+		sii9022_mclk: sii9022_mclk {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <12000000>;
+		};
+	};
+  };
+};
+
+&i2c1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	sii9022: sii9022@3b {
+		#sound-dai-cells = <0>;
+		compatible = "sil,sii9022";
+		reg = <0x3b>;
+
+		interrupt-parent = <&gpio3>;
+		interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
+
+		sil,i2s-data-lanes = < 0 >;
+		clocks = <&sii9022_mclk>;
+		clock-names = "mclk";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				sii9022_in: endpoint {
+					remote-endpoint = <&dpi_out>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				sii9022_out: endpoint {
+					remote-endpoint = <&hdmi_connector_in>;
+				};
+			};
+		};
+	};
+};
+
+&dss {
+	port {
+		dpi_out: endpoint {
+			remote-endpoint = <&sii9022_in>;
+			data-lines = <24>;
+		};
+	};
+};
+
+&lcd0 {
+	status = "disabled";
+};
+
+&lcd_bl {
+	status = "disabled";
+};
+
+&sound0 {
+	status = "disabled";
+};
+
+&tlv320aic3106 {
+	status = "disabled";
+};
+
+/* Override SelLCDorHDMI from am437x-gp-evm.dts to select HDMI */
+&gpio5 {
+	p8 {
+		output-low;
+	};
+};
