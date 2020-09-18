@@ -39,6 +39,7 @@ dtbo_tmp := $(addprefix $(O)/,$(dtbo_tmp))
 # These are taken from $LINUX.
 
 dtb_src_arm = \
+	am335x-boneblack.dts \
 	am437x-gp-evm.dts \
 	am57xx-beagle-x15.dts \
 	am57xx-beagle-x15-revb1.dts \
