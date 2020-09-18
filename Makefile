@@ -138,6 +138,9 @@ dtb-tests-arm64 := \
 dtb-tests-arm64 += \
 	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-infotainment.dtbo
 
+dtb-tests-arm64 += \
+	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-fake-lcd-dpi1.dtbo
+
 comma := ,
 
 define GEN_MERGE_CMD

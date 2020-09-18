@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-2.0
+
+/dts-v1/;
+/plugin/;
+
+/ {
+  fragment@101 {
+	target-path = "/";
+
+	__overlay__ {
+		display1 {
+			compatible = "edt,et057090dhu";
+
+			status = "ok";
+
+			port {
+				lcd_in1: endpoint {
+					remote-endpoint = <&fake_dpi_out1>;
+				};
+			};
+		};
+	};
+  };
+};
+
+&dss {
+	status = "ok";
+};
+
+&dss_ports {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	port@1 {
+		reg = <1>;
+
+		fake_dpi_out1: endpoint {
+			remote-endpoint = <&lcd_in1>;
+		};
+	};
+};
