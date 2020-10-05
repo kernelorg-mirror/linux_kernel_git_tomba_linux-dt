@@ -11,7 +11,7 @@ arch: arm64 testsuite: am6_pcie_ep defconfig: ti_sdk_arm64_release patch_dir: no
 arch: arm64 testsuite: j7_pcie_rc defconfig: j7_pcie_rc patch_dir: none dt_overlay: none
 arch: arm testsuite: am3_eth_module defconfig: am3_eth_module patch_dir: none dt_overlay: none
 arch: arm64 testsuite: am6_eth_mod defconfig: am6_eth_module patch_dir: none dt_overlay: none
-arch: arm testsuite: am4_eth_module defconfig: am3_eth_module patch_dir: none dt_overlay: none
+arch: arm testsuite: am4_eth_module defconfig: am4_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: dra7_eth_module defconfig: dra7_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: k2_eth_module defconfig: k2_eth_module patch_dir: none dt_overlay: none
 arch: arm testsuite: k2e_nand defconfig: ti_sdk_keystone_release patch_dir: none dt_overlay: nand_dma/k2
