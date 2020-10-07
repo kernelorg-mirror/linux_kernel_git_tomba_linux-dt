@@ -8,6 +8,26 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+   fragment@101 {
+	target-path = "/";
+
+	__overlay__ {
+		gpio-decoder {
+			compatible = "gpio-decoder";
+			gpios = <&pca9536 3 GPIO_ACTIVE_HIGH>,
+				<&pca9536 2 GPIO_ACTIVE_HIGH>,
+				<&pca9536 1 GPIO_ACTIVE_HIGH>,
+				<&pca9536 0 GPIO_ACTIVE_HIGH>;
+			linux,axis = <0>; /* ABS_X */
+			decoder-max-value = <9>;
+		};
+	};
+   };
+};
+
 &main_i2c0 {
 	status = "okay";
 	clock-frequency = <400000>;
