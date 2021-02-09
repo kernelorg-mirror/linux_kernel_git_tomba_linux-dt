@@ -105,6 +105,7 @@ clean:
 # base-dtb,ovl1,ovl2...
 dtb-tests-arm := dra76-evm.dtb,ti/dra76-evm-tfp410.dtbo \
 	dra76-evm.dtb,ti/dra76-evm-ov5640.dtbo \
+	dra76-evm.dtb,ti/dra76-evm-fpdlink.dtbo,ti/dra76-evm-fpdlink-camera-0-0.dtbo,ti/dra76-evm-fpdlink-camera-0-1.dtbo,ti/dra76-evm-fpdlink-camera-0-2.dtbo,ti/dra76-evm-fpdlink-camera-0-3.dtbo,ti/dra76-evm-fpdlink-camera-1-0.dtbo \
 	dra71-evm.dtb,ti/dra71-evm-lcd-auo-g101evn01.0.dtbo \
 	dra72-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2045.dtbo \
 	dra72-evm.dtb,ti/dra7x-evm-osd-lcd-common.dtbo,ti/dra72-evm-touchscreen.dtbo,ti/lcd-osd101t2587.dtbo \
