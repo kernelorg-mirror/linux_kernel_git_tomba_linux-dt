@@ -58,7 +58,10 @@ dtb_src_arm := $(dtb_src_arm:%=$(LINUX)/arch/arm/boot/dts/%)
 
 dtb_src_arm64 = \
 	ti/k3-am654-base-board.dts \
-	ti/k3-j721e-common-proc-board.dts
+	ti/k3-j721e-common-proc-board.dts \
+	ti/k3-j7200-common-proc-board.dts \
+	ti/k3-am642-evm.dts \
+	ti/k3-am642-sk.dts
 
 dtb_src_arm64 := $(dtb_src_arm64:%=$(LINUX)/arch/arm64/boot/dts/%)
 
