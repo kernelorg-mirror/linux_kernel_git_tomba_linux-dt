@@ -20,8 +20,8 @@
 	__overlay__ {
 		dvi-connector {
 			compatible = "hdmi-connector";
+			type = "a";
 			ddc-i2c-bus = <&main_i2c1>;
-			digital;
 
 			/* the gpio doesn't support interrupt */
 			hpd-gpios = <&pca9555 11 GPIO_ACTIVE_HIGH>;
