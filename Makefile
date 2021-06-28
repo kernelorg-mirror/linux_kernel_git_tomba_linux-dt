@@ -139,11 +139,16 @@ comma := ,
 
 define GEN_MERGE_CMD
 @echo "  [TEST] $(subst $(comma), ,$1)"
-@fdtoverlay -i $(2)$(word 1, $(subst $(comma), ,$1)) -o /tmp/test-merge.dtb $(addprefix $2,$(wordlist 2, 100, $(subst $(comma), ,$1)))
+@fdtoverlay -i $(2)$(word 1, $(subst $(comma), ,$1)) -o /tmp/test-merge-$(3).dtb $(addprefix $2,$(wordlist 2, 100, $(subst $(comma), ,$1)))
 
 endef
 
-test: all
-	$(foreach i,$(dtb-tests-arm),$(call GEN_MERGE_CMD,$(i),arch/arm/boot/dts/))
-	$(foreach i,$(dtb-tests-arm64),$(call GEN_MERGE_CMD,$(i),arch/arm64/boot/dts/))
-	@rm -f /tmp/test-merge.dtb
+test: test-arm test-arm64
+
+test-arm: all
+	$(foreach i,$(dtb-tests-arm),$(call GEN_MERGE_CMD,$(i),arch/arm/boot/dts/,arm))
+	@rm -f /tmp/test-merge-arm.dtb
+
+test-arm64: all
+	$(foreach i,$(dtb-tests-arm64),$(call GEN_MERGE_CMD,$(i),arch/arm64/boot/dts/,arm64))
+	@rm -f /tmp/test-merge-arm64.dtb
