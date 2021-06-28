@@ -124,6 +124,7 @@ dtb-tests-arm += \
 	keystone-k2g-evm.dtb,ti/keystone-k2g-evm-lcd.dtbo
 
 dtb-tests-arm64 := \
+	ti/k3-am654-base-board.dtb,ti/k3-am654-sr1.dtbo \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-gp.dtbo \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-hdmi.dtbo \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-evm-oldi-lcd1evm.dtbo \
