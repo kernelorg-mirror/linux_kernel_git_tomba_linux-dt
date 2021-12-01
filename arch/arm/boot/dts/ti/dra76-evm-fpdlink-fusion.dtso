@@ -71,6 +71,57 @@
 
 		data-rate = <1600000000>;
 
+		/*
+		 * <rx-port> <dst-gpio> <mode> <value>
+		 *
+		 * mode:
+		 *	0 - Constant value (value = 0/1)
+		 *	1 - GPIO (value = 0-7)
+		 *	2 - FrameSync (value = ignored)
+		 */
+		bc-gpios =
+			<0 0 0 0>,
+			<0 1 0 0>,
+			<0 2 0 0>,
+			<0 3 0 0>;
+
+#define PIN_MODE_NONE			0
+
+/* pin managed with gpiochip */
+#define PIN_MODE_GPIOCHIP		1
+
+/* pin sources for output mode */
+#define PIN_MODE_OUT_DEV		2
+#define PIN_MODE_OUT_RX(x)		((1 << 4) + (x)) /* x between 0-3 */
+#define PIN_MODE_OUT_TX(x)		((1 << 5) + (x)) /* x between 0-1 */
+
+/* pin modes for RX source */
+#define PIN_MODE_OUT_RX_GPIO(x)
+#define PIN_MODE_OUT_RX_LOCK
+#define PIN_MODE_OUT_RX_PASS
+#define PIN_MODE_OUT_RX_FV
+#define PIN_MODE_OUT_RX_LV
+
+/* pin modes for DEV source */
+#define PIN_MODE_OUT_DEV_RX_LOCK_OR
+#define PIN_MODE_OUT_DEV_RX_LOCK_AND
+#define PIN_MODE_OUT_DEV_RX_PASS_AND
+#define PIN_MODE_OUT_DEV_FS
+
+/* pin modes for TX source */
+#define PIN_MODE_OUT_TX_PASS_AND
+#define PIN_MODE_OUT_TX_PASS_OR
+#define PIN_MODE_OUT_TX_FV
+#define PIN_MODE_OUT_TX_LV
+#define PIN_MODE_OUT_TX_SYNC
+#define PIN_MODE_OUT_TX_IRQ
+
+
+		/* <output-enable> <pd-enable> <mode> */
+		pin-functions =
+			<0 0 0>
+			;
+
 		ds90ub960_0_ports: ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
