@@ -25,3 +25,16 @@ for port in range(4):
 
 	with open(fname, 'w') as f:
 		f.write(data)
+
+
+
+with open('dra76-evm-fpdlink-li-ub971-imx390.dtso.in', 'r') as f:
+	template = f.read()
+
+for port in range(4):
+	data = re.sub(r'\${nport}', str(port), template)
+
+	fname = 'dra76-evm-fpdlink-li-ub971-imx390-{}.dtso'.format(port)
+
+	with open(fname, 'w') as f:
+		f.write(data)
