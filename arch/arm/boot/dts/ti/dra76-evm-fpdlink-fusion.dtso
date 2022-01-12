@@ -65,13 +65,14 @@
 		reg-names = "main", "ser0", "ser1", "ser2", "ser3";
 		reg       = <0x3d>, <0x44>, <0x45>, <0x46>, <0x47>;
 
+		clock-names = "refclk";
 		clocks = <&clk_fusion_25M_fixed>;
 
 		i2c-alias-pool = /bits/ 16 <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
 
 		data-rate = <1600000000>;
 
-		ds90ub960_0_ports: ports {
+		deser_ports: ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
 
@@ -86,7 +87,7 @@
 			};
 		};
 
-		ds90ub960_0_atr: i2c-atr {
+		deser_atr: i2c-atr {
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};
@@ -107,7 +108,7 @@
 
 		data-rate = <1600000000>;
 
-		ds90ub960_1_ports: ports {
+		deser_2_ports: ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
 
@@ -122,7 +123,7 @@
 			};
 		};
 
-		ds90ub960_1_atr: i2c-atr {
+		deser_2_atr: i2c-atr {
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};

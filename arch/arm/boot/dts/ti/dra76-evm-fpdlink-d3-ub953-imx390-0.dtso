@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * OV10635 FPD-Link 3 Camera Module
+ * D3 Engineering IMX390 FPD-Link 3 Camera Module
  *
  * Copyright (c) 2021 Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
  */
@@ -15,35 +15,30 @@
 	target-path = "/";
 
 	__overlay__ {
-		clk_cam_module_48M_fixed: fixed-clock-1-48M {
+		clk_cam_27M: fixed-clock-0-27M {
 			compatible = "fixed-clock";
 			#clock-cells = <0>;
-			clock-frequency = <48000000>;
-		};
-
-		clk_cam_24M: fixed-clock-1-24M {
-			compatible = "fixed-factor-clock";
-			clocks = <&clk_cam_module_48M_fixed>;
-			#clock-cells = <0>;
-			clock-div = <2>;
-			clock-mult = <1>;
+			clock-frequency = <27000000>;
 		};
 	};
   };
 };
 
-&ds90ub960_1_ports {
+&deser_ports {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
 	/* FPDLink RX 0 */
 	port@0 {
 		reg = <0>;
-		ds90ub960_fpd3_in: endpoint {
-			remote-endpoint = <&ub913_out>;
+
+		deser_fpd3_in: endpoint {
+			remote-endpoint = <&ub953_out>;
+
+			rx-mode = <3>;
 
 			serializer: remote-chip {
-				compatible = "ti,ds90ub913a-q1";
+				compatible = "ti,ds90ub953-q1";
 
 				gpio-controller;
 				#gpio-cells = <2>;
@@ -54,7 +49,9 @@
 
 					port@0 {
 						reg = <0>;
-						ub913_in: endpoint@0 {
+						ub953_in: endpoint@0 {
+							clock-lanes = <0>;
+							data-lanes = <1 2 3 4>;
 							remote-endpoint = <&sensor_out>;
 						};
 					};
@@ -62,8 +59,8 @@
 					port@1 {
 						reg = <1>;
 
-						ub913_out: endpoint@0 {
-							remote-endpoint = <&ds90ub960_fpd3_in>;
+						ub953_out: endpoint@0 {
+							remote-endpoint = <&deser_fpd3_in>;
 						};
 					};
 				};
@@ -72,7 +69,7 @@
 	};
 };
 
-&ds90ub960_1_atr {
+&deser_atr {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
@@ -81,16 +78,17 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		sensor@30 {
-			compatible = "ovti,ov10635";
-			reg = <0x30>;
+		sensor@21 {
+			compatible = "sony,imx390";
+			reg = <0x21>;
 
-			clocks = <&clk_cam_24M>;
-			clock-names = "xvclk";
+			clocks = <&clk_cam_27M>;
+			clock-names = "inck";
 
-			powerdown-gpios = <&serializer 0 GPIO_ACTIVE_HIGH>;
-
-			/* Note: PCLK must be 96MHz */
+			xclr-gpios = <&serializer 0 GPIO_ACTIVE_LOW>;
+			error0-gpios = <&serializer 1 GPIO_ACTIVE_HIGH>;
+			error1-gpios = <&serializer 2 GPIO_ACTIVE_HIGH>;
+			comready-gpios = <&serializer 3 GPIO_ACTIVE_HIGH>;
 
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -98,11 +96,7 @@
 			port@0 {
 				reg = <0>;
 				sensor_out: endpoint {
-					remote-endpoint = <&ub913_in>;
-					hsync-active = <1>;
-					vsync-active = <1>;
-					pclk-sample = <0>;
-					bus-width = <10>;
+					remote-endpoint = <&ub953_in>;
 				};
 			};
 		};

@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+
+import re
+
+with open('dra76-evm-fpdlink-d3-ub953-imx390.dtso.in', 'r') as f:
+	template = f.read()
+
+for port in range(4):
+	data = re.sub(r'\${nport}', str(port), template)
+
+	fname = 'dra76-evm-fpdlink-d3-ub953-imx390-{}.dtso'.format(port)
+
+	with open(fname, 'w') as f:
+		f.write(data)
+
+
+
+with open('dra76-evm-fpdlink-sd-ub913-ov10635.dtso.in', 'r') as f:
+	template = f.read()
+
+for port in range(4):
+	data = re.sub(r'\${nport}', str(port), template)
+
+	fname = 'dra76-evm-fpdlink-sd-ub913-ov10635-{}.dtso'.format(port)
+
+	with open(fname, 'w') as f:
+		f.write(data)

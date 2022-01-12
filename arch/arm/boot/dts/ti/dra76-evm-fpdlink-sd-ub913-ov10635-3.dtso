@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * OV10635 FPD-Link 3 Camera Module
+ * Spectrum Digital OV10635 FPD-Link 3 Camera Module
  *
  * Copyright (c) 2021 Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
  */
@@ -15,13 +15,14 @@
 	target-path = "/";
 
 	__overlay__ {
-		clk_cam_module_48M_fixed: fixed-clock-0-48M {
+		clk_cam_module_48M_fixed: fixed-clock-3-48M {
 			compatible = "fixed-clock";
 			#clock-cells = <0>;
 			clock-frequency = <48000000>;
 		};
 
-		clk_cam_24M: fixed-clock-0-24M {
+		/* XXX: this comes from the serializer */
+		clk_cam_24M: fixed-clock-3-24M {
 			compatible = "fixed-factor-clock";
 			clocks = <&clk_cam_module_48M_fixed>;
 			#clock-cells = <0>;
@@ -32,25 +33,27 @@
   };
 };
 
-&ds90ub960_0_ports {
+&deser_ports {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	/* FPDLink RX 0 */
-	port@0 {
-		reg = <0>;
+	/* FPDLink RX 3 */
+	port@3 {
+		reg = <3>;
 
 		ds90ub960_fpd3_in: endpoint {
 			remote-endpoint = <&ub913_out>;
 
-			mode = <0>;
-			bc-freq = <2500000>;
+			rx-mode = <0>;
 
 			serializer: remote-chip {
 				compatible = "ti,ds90ub913a-q1";
 
 				gpio-controller;
 				#gpio-cells = <2>;
+
+				clocks = <&clk_cam_module_48M_fixed>;
+				clock-names = "clkin";
 
 				ports {
 					#address-cells = <1>;
@@ -76,12 +79,12 @@
 	};
 };
 
-&ds90ub960_0_atr {
+&deser_atr {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	i2c@0 {
-		reg = <0>;
+	i2c@3 {
+		reg = <3>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 

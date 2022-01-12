@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Spectrum Digital OV10635 FPD-Link 3 Camera Module
+ *
+ * Copyright (c) 2021 Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+  fragment@101 {
+	target-path = "/";
+
+	__overlay__ {
+		clk_cam_module_48M_fixed: fixed-clock-${nport}-48M {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <48000000>;
+		};
+
+		/* XXX: this comes from the serializer */
+		clk_cam_24M: fixed-clock-${nport}-24M {
+			compatible = "fixed-factor-clock";
+			clocks = <&clk_cam_module_48M_fixed>;
+			#clock-cells = <0>;
+			clock-div = <2>;
+			clock-mult = <1>;
+		};
+	};
+  };
+};
+
+&deser_ports {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	/* FPDLink RX ${nport} */
+	port@${nport} {
+		reg = <${nport}>;
+
+		ds90ub960_fpd3_in: endpoint {
+			remote-endpoint = <&ub913_out>;
+
+			rx-mode = <0>;
+
+			serializer: remote-chip {
+				compatible = "ti,ds90ub913a-q1";
+
+				gpio-controller;
+				#gpio-cells = <2>;
+
+				clocks = <&clk_cam_module_48M_fixed>;
+				clock-names = "clkin";
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+						ub913_in: endpoint@0 {
+							remote-endpoint = <&sensor_out>;
+						};
+					};
+
+					port@1 {
+						reg = <1>;
+
+						ub913_out: endpoint@0 {
+							remote-endpoint = <&ds90ub960_fpd3_in>;
+						};
+					};
+				};
+			};
+		};
+	};
+};
+
+&deser_atr {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	i2c@${nport} {
+		reg = <${nport}>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		sensor@30 {
+			compatible = "ovti,ov10635";
+			reg = <0x30>;
+
+			clocks = <&clk_cam_24M>;
+			clock-names = "xvclk";
+
+			powerdown-gpios = <&serializer 0 GPIO_ACTIVE_HIGH>;
+
+			/* Note: PCLK must be 96MHz */
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				sensor_out: endpoint {
+					remote-endpoint = <&ub913_in>;
+					hsync-active = <1>;
+					vsync-active = <1>;
+					pclk-sample = <0>;
+					bus-width = <10>;
+				};
+			};
+		};
+	};
+};
