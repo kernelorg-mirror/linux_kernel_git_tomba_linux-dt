@@ -8,8 +8,6 @@
 /dts-v1/;
 /plugin/;
 
-#include <dt-bindings/gpio/gpio.h>
-
 /* #define ENABLE_SECOND_UB960 */
 
 / {
@@ -72,10 +70,6 @@
 		i2c-alias-pool = /bits/ 16 <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
 
 		data-rate = <1600000000>;
-
-		/* Fusion: SYNC_CAMERA, GPIO4 */
-		/* DRA7: SPI1_MOSI - GPIO7_9 */
-		foo-gpios = <&gpio7 9 GPIO_ACTIVE_HIGH>;
 
 		ds90ub960_0_ports: ports {
 			#address-cells = <1>;
