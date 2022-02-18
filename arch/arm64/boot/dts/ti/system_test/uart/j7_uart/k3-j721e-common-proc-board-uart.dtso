@@ -18,7 +18,7 @@
 			J721E_WKUP_IOPAD(0xec, PIN_OUTPUT, 0) /* (J27) WKUP_GPIO0_15.MCU_UART0_RTSn */
 		>;
 	};
-}:
+};
 
 &mcu_uart0 {
 	status = "okay";
