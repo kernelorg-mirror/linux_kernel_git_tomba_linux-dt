@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (C) 2021 Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/dra.h>
+
+/ {
+  fragment@101 {
+	target-path = "/";
+
+	__overlay__ {
+		clk_cm_y1_osc: clk-cm-y1-osc {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <24000000>;
+		};
+
+		clk_cm_y1: clk-cm-y1 {
+			compatible = "gpio-gate-clock";
+			clocks = <&clk_cm_y1_osc>;
+			#clock-cells = <0>;
+			enable-gpios = <&gpio5 10 GPIO_ACTIVE_HIGH>;
+			clock-frequency = <24000000>;
+		};
+	};
+  };
+};
+
+&dra7_pmx_core {
+	vin3a_pins_default: vin3a_pins_default {
+		pinctrl-single,pins = <
+			DRA7XX_CORE_IOPAD(0x3400, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad0.vin3a_d0 */
+			DRA7XX_CORE_IOPAD(0x3404, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad1.vin3a_d1 */
+			DRA7XX_CORE_IOPAD(0x3408, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad2.vin3a_d2 */
+			DRA7XX_CORE_IOPAD(0x340c, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad3.vin3a_d3 */
+			DRA7XX_CORE_IOPAD(0x3410, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad4.vin3a_d4 */
+			DRA7XX_CORE_IOPAD(0x3414, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad5.vin3a_d5 */
+			DRA7XX_CORE_IOPAD(0x3418, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad6.vin3a_d6 */
+			DRA7XX_CORE_IOPAD(0x341c, (PIN_INPUT | MUX_MODE2)) /* gpmc_ad7.vin3a_d7 */
+			DRA7XX_CORE_IOPAD(0x3460, (PIN_INPUT | MUX_MODE2)) /* gpmc_a8.vin3a_hsync0 */
+			DRA7XX_CORE_IOPAD(0x3464, (PIN_INPUT | MUX_MODE2)) /* gpmc_a9.vin3a_vsync0 */
+			DRA7XX_CORE_IOPAD(0x3468, (PIN_INPUT_PULLUP | MUX_MODE2)) /* gpmc_a10.vin3a_de0 */
+			DRA7XX_CORE_IOPAD(0x34bc, (PIN_INPUT | MUX_MODE2)) /* gpmc_cs3.vin3a_clk0 */
+		>;
+	};
+};
+
+&gpio6 {
+	p11 {
+		/*
+		 * The CAM_ENn signal enables the output of the buffer for the
+		 * camera parallel interface.
+		 */
+		gpio-hog;
+		gpios = <11 GPIO_ACTIVE_LOW>;
+		output-high;
+		line-name = "CAM_ENn";
+	};
+};
+
+&i2c5 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	camera@30 {
+		compatible = "ovti,ov10635";
+		reg = <0x30>;
+
+		clocks = <&clk_cm_y1>;
+		clock-names = "xvclk";
+
+		reset-gpios = <&gpio4 17 GPIO_ACTIVE_LOW>;
+		powerdown-gpios = <&gpio5 11 GPIO_ACTIVE_LOW>;
+
+		port {
+			ov10635_out: endpoint {
+				remote-endpoint = <&vin3a_in>;
+			};
+		};
+	};
+};
+
+&vin3a {
+	vin3a_in: endpoint {
+		remote-endpoint = <&ov10635_out>;
+		bus-type = <5>;
+		hsync-active = <1>;
+		vsync-active = <0>;
+		pclk-sample = <1>;
+		bus-width = <8>;
+		data-shift = <2>;
+	};
+};
+
+&vip2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&vin3a_pins_default>;
+
+	status = "okay";
+};
