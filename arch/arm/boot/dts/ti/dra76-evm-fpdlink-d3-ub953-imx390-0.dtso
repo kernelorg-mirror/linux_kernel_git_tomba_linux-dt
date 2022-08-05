@@ -40,6 +40,9 @@
 			serializer: remote-chip {
 				compatible = "ti,ds90ub953-q1";
 
+				clocks = <&deser_1 0>;
+				clock-names = "back-channel";
+
 				gpio-controller;
 				#gpio-cells = <2>;
 
