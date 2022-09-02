@@ -59,7 +59,7 @@
 	status = "okay";
 	clock-frequency = <400000>;
 
-	deser_1: deser@3d {
+	deser@3d {
 		compatible = "ti,ds90ub960-q1";
 
 		reg-names = "main", "ser0", "ser1", "ser2", "ser3";
@@ -71,8 +71,6 @@
 		i2c-alias-pool = /bits/ 16 <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
 
 		data-rate = <1600000000>;
-
-		#clock-cells = <1>;
 
 		deser_ports: ports {
 			#address-cells = <1>;
