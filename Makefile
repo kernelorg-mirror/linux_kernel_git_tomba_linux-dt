@@ -147,7 +147,7 @@ comma := ,
 
 define GEN_MERGE_CMD
 @echo "  [TEST] $(subst $(comma), ,$1)"
-@fdtoverlay -i $(2)$(word 1, $(subst $(comma), ,$1)) -o /tmp/test-merge-$(3).dtb $(addprefix $2,$(wordlist 2, 100, $(subst $(comma), ,$1)))
+@/home/tomba/work/linux/scripts/dtc/fdtoverlay -i $(2)$(word 1, $(subst $(comma), ,$1)) -o /tmp/test-merge-$(3).dtb $(addprefix $2,$(wordlist 2, 100, $(subst $(comma), ,$1)))
 
 endef
 
