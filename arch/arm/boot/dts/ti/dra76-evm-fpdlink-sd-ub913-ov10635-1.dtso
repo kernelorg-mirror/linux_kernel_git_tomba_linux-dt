@@ -43,73 +43,78 @@
 
 		ds90ub960_fpd3_in: endpoint {
 			remote-endpoint = <&ub913_out>;
+		};
+	};
+};
 
-			rx-mode = <0>;
+&deser_links {
+	#address-cells = <1>;
+	#size-cells = <0>;
 
-			serializer: remote-chip {
-				compatible = "ti,ds90ub913a-q1";
+	/* FPDLink RX 1 */
+	link@1 {
+		reg = <1>;
+		i2c-alias = <69>;
 
-				gpio-controller;
-				#gpio-cells = <2>;
+		rx-mode = <0>;
 
-				clocks = <&clk_cam_module_48M_fixed>;
-				clock-names = "clkin";
+		serializer: serializer {
+			compatible = "ti,ds90ub913a-q1";
 
-				ports {
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			clocks = <&clk_cam_module_48M_fixed>;
+			clock-names = "clkin";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					ub913_in: endpoint@0 {
+						remote-endpoint = <&sensor_out>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+
+					ub913_out: endpoint@0 {
+						remote-endpoint = <&ds90ub960_fpd3_in>;
+					};
+				};
+			};
+
+			i2c {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				sensor@30 {
+					compatible = "ovti,ov10635";
+					reg = <0x30>;
+
+					clocks = <&clk_cam_24M>;
+					clock-names = "xvclk";
+
+					powerdown-gpios = <&serializer 0 GPIO_ACTIVE_HIGH>;
+
+					/* Note: PCLK must be 96MHz */
+
 					#address-cells = <1>;
 					#size-cells = <0>;
 
 					port@0 {
 						reg = <0>;
-						ub913_in: endpoint@0 {
-							remote-endpoint = <&sensor_out>;
+						sensor_out: endpoint {
+							remote-endpoint = <&ub913_in>;
+							hsync-active = <1>;
+							vsync-active = <1>;
+							pclk-sample = <0>;
+							bus-width = <10>;
 						};
 					};
-
-					port@1 {
-						reg = <1>;
-
-						ub913_out: endpoint@0 {
-							remote-endpoint = <&ds90ub960_fpd3_in>;
-						};
-					};
-				};
-			};
-		};
-	};
-};
-
-&deser_atr {
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	i2c@1 {
-		reg = <1>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		sensor@30 {
-			compatible = "ovti,ov10635";
-			reg = <0x30>;
-
-			clocks = <&clk_cam_24M>;
-			clock-names = "xvclk";
-
-			powerdown-gpios = <&serializer 0 GPIO_ACTIVE_HIGH>;
-
-			/* Note: PCLK must be 96MHz */
-
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-				sensor_out: endpoint {
-					remote-endpoint = <&ub913_in>;
-					hsync-active = <1>;
-					vsync-active = <1>;
-					pclk-sample = <0>;
-					bus-width = <10>;
 				};
 			};
 		};
