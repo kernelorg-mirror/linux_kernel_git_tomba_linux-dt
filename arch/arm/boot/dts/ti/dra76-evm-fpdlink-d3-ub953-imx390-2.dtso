@@ -10,18 +10,12 @@
 
 #include <dt-bindings/gpio/gpio.h>
 
-/ {
-  fragment@101 {
-	target-path = "/";
-
-	__overlay__ {
-		clk_cam_27M: fixed-clock-2-27M {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <27000000>;
-		};
+&{/} {
+	clk_cam_27M: fixed-clock-cam-2-27M {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <27000000>;
 	};
-  };
 };
 
 &deser_ports {
@@ -32,7 +26,7 @@
 	port@2 {
 		reg = <2>;
 
-		deser_fpd3_in: endpoint {
+		deser_fpd_in: endpoint {
 			remote-endpoint = <&ub953_out>;
 		};
 	};
@@ -55,6 +49,11 @@
 			gpio-controller;
 			#gpio-cells = <2>;
 
+			clocks = <&deser 2>;
+			clock-names = "back-channel";
+
+			#clock-cells = <0>;
+
 			ports {
 				#address-cells = <1>;
 				#size-cells = <0>;
@@ -72,7 +71,7 @@
 					reg = <1>;
 
 					ub953_out: endpoint@0 {
-						remote-endpoint = <&deser_fpd3_in>;
+						remote-endpoint = <&deser_fpd_in>;
 					};
 				};
 			};

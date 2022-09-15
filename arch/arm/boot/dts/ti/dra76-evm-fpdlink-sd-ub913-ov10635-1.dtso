@@ -10,27 +10,12 @@
 
 #include <dt-bindings/gpio/gpio.h>
 
-/ {
-  fragment@101 {
-	target-path = "/";
-
-	__overlay__ {
-		clk_cam_module_48M_fixed: fixed-clock-1-48M {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <48000000>;
-		};
-
-		/* XXX: this comes from the serializer */
-		clk_cam_24M: fixed-clock-1-24M {
-			compatible = "fixed-factor-clock";
-			clocks = <&clk_cam_module_48M_fixed>;
-			#clock-cells = <0>;
-			clock-div = <2>;
-			clock-mult = <1>;
-		};
+&{/} {
+	clk_cam_48M: fixed-clock-cam-1-48M {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <48000000>;
 	};
-  };
 };
 
 &deser_ports {
@@ -64,8 +49,10 @@
 			gpio-controller;
 			#gpio-cells = <2>;
 
-			clocks = <&clk_cam_module_48M_fixed>;
+			clocks = <&clk_cam_48M>;
 			clock-names = "clkin";
+
+			#clock-cells = <0>;
 
 			ports {
 				#address-cells = <1>;
@@ -95,7 +82,7 @@
 					compatible = "ovti,ov10635";
 					reg = <0x30>;
 
-					clocks = <&clk_cam_24M>;
+					clocks = <&serializer>;
 					clock-names = "xvclk";
 
 					powerdown-gpios = <&serializer 0 GPIO_ACTIVE_HIGH>;
