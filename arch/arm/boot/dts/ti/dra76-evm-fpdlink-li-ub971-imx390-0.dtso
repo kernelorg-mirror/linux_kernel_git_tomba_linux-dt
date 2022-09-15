@@ -10,18 +10,12 @@
 
 #include <dt-bindings/gpio/gpio.h>
 
-/ {
-  fragment@101 {
-	target-path = "/";
-
-	__overlay__ {
-		clk_cam_27M: fixed-clock-0-27M {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <27000000>;
-		};
+&{/} {
+	clk_cam_27M: fixed-clock-cam-0-27M {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <27000000>;
 	};
-  };
 };
 
 &deser_ports {
@@ -34,71 +28,81 @@
 
 		deser_fpd_in: endpoint {
 			remote-endpoint = <&ub971_out>;
+		};
+	};
+};
 
-			cdr-mode = <1>;
-			rx-mode = <3>;
+&deser_links {
+	#address-cells = <1>;
+	#size-cells = <0>;
 
-			serializer: remote-chip {
-				compatible = "ti,ds90ub971-q1";
+	/* FPDLink RX 0 */
+	link@0 {
+		reg = <0>;
+		i2c-alias = <68>;
 
-				gpio-controller;
-				#gpio-cells = <2>;
+		cdr-mode = <1>;
+		rx-mode = <3>;
 
-				ports {
+		serializer: serializer {
+			compatible = "ti,ds90ub971-q1";
+
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			clocks = <&deser 0>;
+			clock-names = "back-channel";
+
+			#clock-cells = <0>;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					ub971_in: endpoint@0 {
+						clock-lanes = <0>;
+						data-lanes = <1 2 3 4>;
+						remote-endpoint = <&sensor_out>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+
+					ub971_out: endpoint@0 {
+						remote-endpoint = <&deser_fpd_in>;
+					};
+				};
+			};
+
+			i2c {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				sensor@21 {
+					compatible = "sony,imx390";
+					reg = <0x21>;
+
+					clocks = <&clk_cam_27M>;
+					clock-names = "inck";
+					/*
+					xclr-gpios = <&serializer 0 GPIO_ACTIVE_LOW>;
+					error0-gpios = <&serializer 1 GPIO_ACTIVE_HIGH>;
+					error1-gpios = <&serializer 2 GPIO_ACTIVE_HIGH>;
+					comready-gpios = <&serializer 3 GPIO_ACTIVE_HIGH>;
+					*/
+
 					#address-cells = <1>;
 					#size-cells = <0>;
 
 					port@0 {
 						reg = <0>;
-						ub971_in: endpoint@0 {
-							clock-lanes = <0>;
-							data-lanes = <1 2 3 4>;
-							remote-endpoint = <&sensor_out>;
+						sensor_out: endpoint {
+							remote-endpoint = <&ub971_in>;
 						};
 					};
-
-					port@1 {
-						reg = <1>;
-
-						ub971_out: endpoint@0 {
-							remote-endpoint = <&deser_fpd_in>;
-						};
-					};
-				};
-			};
-		};
-	};
-};
-
-&deser_atr {
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	i2c@0 {
-		reg = <0>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		sensor@21 {
-			compatible = "sony,imx390";
-			reg = <0x21>;
-
-			clocks = <&clk_cam_27M>;
-			clock-names = "inck";
-			/*
-			xclr-gpios = <&serializer 0 GPIO_ACTIVE_LOW>;
-			error0-gpios = <&serializer 1 GPIO_ACTIVE_HIGH>;
-			error1-gpios = <&serializer 2 GPIO_ACTIVE_HIGH>;
-			comready-gpios = <&serializer 3 GPIO_ACTIVE_HIGH>;
-			*/
-
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-				sensor_out: endpoint {
-					remote-endpoint = <&ub971_in>;
 				};
 			};
 		};
