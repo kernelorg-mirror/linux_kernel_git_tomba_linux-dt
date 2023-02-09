@@ -41,7 +41,7 @@
 		reg = <2>;
 		i2c-alias = <70>;
 
-		rx-mode = <3>;
+		ti,rx-mode = <3>;
 
 		serializer: serializer {
 			compatible = "ti,ds90ub953-q1";

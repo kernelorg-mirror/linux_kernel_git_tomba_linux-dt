@@ -28,6 +28,8 @@
 
 		ds90ub960_fpd3_in: endpoint {
 			remote-endpoint = <&ub913_out>;
+			hsync-active = <0>;
+			vsync-active = <1>;
 		};
 	};
 };
@@ -41,7 +43,7 @@
 		reg = <0>;
 		i2c-alias = <68>;
 
-		rx-mode = <0>;
+		ti,rx-mode = <0>;
 
 		serializer: serializer {
 			compatible = "ti,ds90ub913a-q1";
@@ -62,6 +64,7 @@
 					reg = <0>;
 					ub913_in: endpoint {
 						remote-endpoint = <&sensor_out>;
+						pclk-sample = <1>;
 					};
 				};
 
@@ -95,10 +98,6 @@
 					port {
 						sensor_out: endpoint {
 							remote-endpoint = <&ub913_in>;
-							hsync-active = <1>;
-							vsync-active = <1>;
-							pclk-sample = <0>;
-							bus-width = <10>;
 						};
 					};
 				};

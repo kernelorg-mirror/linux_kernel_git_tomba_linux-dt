@@ -41,7 +41,7 @@
 		reg = <${nport}>;
 		i2c-alias = <${i2c-alias}>;
 
-		rx-mode = <3>;
+		ti,rx-mode = <3>;
 
 		serializer: serializer {
 			compatible = "ti,ds90ub953-q1";
