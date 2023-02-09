@@ -51,6 +51,8 @@
 
 			#clock-cells = <0>;
 
+			power-domains = <&deser 3>;
+
 			ports {
 				#address-cells = <1>;
 				#size-cells = <0>;
@@ -91,6 +93,8 @@
 
 					#address-cells = <1>;
 					#size-cells = <0>;
+
+					power-domains = <&deser 3>;
 
 					port {
 						sensor_out: endpoint {
