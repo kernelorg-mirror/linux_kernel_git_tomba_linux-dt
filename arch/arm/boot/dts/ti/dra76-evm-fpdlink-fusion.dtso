@@ -70,8 +70,6 @@
 
 		i2c-alias-pool = /bits/ 16 <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
 
-		#power-domain-cells = <1>;
-
 		deser_ports: ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
