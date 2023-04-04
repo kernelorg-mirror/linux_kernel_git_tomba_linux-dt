@@ -141,7 +141,8 @@ dtb-tests-arm64 := \
 	ti/k3-am654-base-board.dtb,ti/k3-am654-idk.dtbo
 
 dtb-tests-arm64 += \
-	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-infotainment.dtbo
+	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-common-proc-board-infotainment.dtbo \
+	ti/k3-j721e-common-proc-board.dtb,ti/k3-j721e-cpb-csi2-ov5640.dtbo
 
 comma := ,
 
